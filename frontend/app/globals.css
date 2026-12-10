@@ -3,19 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --bg:#FAF8F4; --surface:#FFFFFF; --subtle:#F2EFE9; --border:#E4DFD5;
-  --ink:#14213D; --muted:#5B6475; --primary:#2F3E9E; --primary-hover:#26338A; --primary-soft:#E8EBFA;
+  --bg:#FBF9F4; --surface:#FFFFFF; --subtle:#F3EFE6; --border:#E2DCCB;
+  --ink:#14213D; --muted:#5B6475; --primary:#1F2F5C; --primary-hover:#16244A; --primary-soft:#F4ECD6;
 }
 html { scroll-behavior: smooth; }
 body { background:var(--bg); color:var(--ink); font-family:var(--font-dm),system-ui,sans-serif; font-size:16px; line-height:1.6; }
 h1,h2,h3 { font-family:var(--font-fraunces),serif; }
 code,pre { font-family:var(--font-jetbrains),monospace; }
 .vague { background:#FFF1D6; text-decoration:underline dotted #8A5A00; }
-.evidence { background:#E8EBFA; text-decoration:underline solid #2F3E9E 2px; }
+.evidence { background:#F4ECD6; text-decoration:underline solid #1F2F5C 2px; }
 .status-confirmed { color:#146C43; background:#E3F4EA; }
 .status-unclear { color:#8A5A00; background:#FFF1D6; }
 .status-missing { color:#A12B3A; background:#FCE4E7; }
-:focus-visible { outline:2px solid #2F3E9E; outline-offset:2px; }
+:focus-visible { outline:2px solid #1F2F5C; outline-offset:2px; }
 @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
 @media print {
   header,footer,button,.no-print { display:none !important; }
