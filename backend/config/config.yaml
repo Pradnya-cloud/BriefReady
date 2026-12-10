@@ -1,0 +1,111 @@
+# Vague terms
+vague_terms:
+  - modern
+  - simple
+  - user-friendly
+  - quickly
+  - asap
+  - soon
+  - clean
+  - nice
+  - fast
+  - professional
+  - easy
+  - intuitive
+  - beautiful
+  - flexible
+  - robust
+  - scalable
+  - minimal
+  - seamless
+
+decision_catalogue:
+  - key: website
+    label: Website / main deliverable
+    weight: 3
+    status_score_map: {confirmed: 0, unclear: 0.5, missing: 1}
+  - key: payment
+    label: Payment functionality
+    weight: 3
+  - key: admin_dashboard
+    label: Admin dashboard
+    weight: 2
+  - key: payment_provider
+    label: Payment provider
+    weight: 3
+  - key: dashboard_features
+    label: Dashboard features
+    weight: 2
+  - key: number_of_pages
+    label: Number of pages
+    weight: 2
+  - key: visual_style
+    label: Visual style
+    weight: 1
+  - key: deadline
+    label: Deadline
+    weight: 3
+  - key: content_owner
+    label: Content owner (who provides text/images)
+    weight: 2
+  - key: definition_of_done
+    label: Definition of done
+    weight: 2
+  - key: budget
+    label: Budget (default)
+    weight: 2
+    optional_default: true
+  - key: target_audience
+    label: Target audience (default)
+    weight: 1
+    optional_default: true
+  - key: hosting_domain
+    label: Hosting / domain (default)
+    weight: 1
+    optional_default: true
+  - key: user_login_roles
+    label: User login / roles (default)
+    weight: 2
+    optional_default: true
+  - key: tech_preferences
+    label: Tech preferences (default)
+    weight: 1
+    optional_default: true
+
+dependencies:
+  - answer: payment_provider
+    unblocks: [currencies, refunds, checkout design]
+  - answer: dashboard_features
+    unblocks: [data model, user roles]
+  - answer: number_of_pages
+    unblocks: [navigation, content volume]
+  - answer: deadline
+    unblocks: [what fits in scope]
+  - answer: content_owner
+    unblocks: [content timeline]
+  - answer: visual_style
+    unblocks: [visual direction]
+  - answer: definition_of_done
+    unblocks: [acceptance criteria]
+
+contradictions:
+  - id: simple_vs_complex
+    a: [simple, one-page, one page, minimal]
+    b: [login, blog, shop, dashboard, payment]
+    reason: "Simple/one-page site conflicts with login/blog/shop/dashboard/payment features."
+  - id: urgent_vs_distant
+    a: [asap, quickly, urgent, soon, fast]
+    b: [months, next year, later, eventually]
+    reason: "Urgent timeline conflicts with a distant deadline."
+  - id: lowbudget_vs_bigscope
+    a: [cheap, low budget, low-budget, budget-friendly]
+    b: [login, blog, shop, dashboard, payment, admin]
+    reason: "Low budget conflicts with a large feature list."
+  - id: static_vs_dynamic
+    a: [no backend, static, frontend only]
+    b: [admin dashboard, payments, login, database]
+    reason: "Static/no-backend conflicts with dynamic features."
+  - id: mobile_vs_webonly
+    a: [mobile app, mobile-only]
+    b: [website only, web only]
+    reason: "Mobile app conflicts with website-only scope."
