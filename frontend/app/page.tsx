@@ -12,7 +12,7 @@ export default function Page(){
   async function analyze(){
     setErr(''); setLoading(true)
     try {
-      const r = await fetch('http://localhost:8000/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})
+      const r = await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})
       if(!r.ok) throw new Error(await r.text())
       setRes(await r.json())
     } catch(e:any){ setErr(e.message) }
